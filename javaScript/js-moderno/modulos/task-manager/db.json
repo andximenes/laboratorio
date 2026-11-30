@@ -1,0 +1,25 @@
+{
+  "tasks": [
+    {
+      "title": "Estudar JavaScript",
+      "completed": false,
+      "id": "TsqZvXo6rko"
+    },
+    {
+      "title": "json server",
+      "completed": false,
+      "id": "bfl1vKzXJMo"
+    },
+    {
+      "title": "Aprendendo CRUD",
+      "completed": false,
+      "id": "PPR18jrI0C0"
+    },
+    {
+      "title": "Aprendendo",
+      "completed": false,
+      "id": "Kd5HJ0W8nYc"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
