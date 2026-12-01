@@ -1,8 +1,8 @@
 {
   "tasks": [
     {
-      "title": "Estudar JavaScript",
-      "completed": false,
+      "title": "Estudar JavaScript Avançado",
+      "completed": true,
       "id": "TsqZvXo6rko"
     },
     {

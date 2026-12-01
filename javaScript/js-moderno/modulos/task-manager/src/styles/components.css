@@ -1,0 +1,316 @@
+/* ==============================
+   INPUTS
+================================= */
+
+#task-input,
+#search-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition: border-color var(--transition);
+
+    &::placeholder {
+        color: var(--color-text-secondary);
+    }
+
+    &:focus {
+        border-color: var(--color-primary);
+    }
+}
+
+
+/* ==============================
+   ADD TASK FORM
+================================= */
+
+.addTask {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    & button {
+        width: 100%;
+        min-height: 3rem;
+
+        padding: var(--spacing-sm) var(--spacing-lg);
+
+        background-color: var(--color-primary);
+        color: var(--color-text);
+
+        border: none;
+        border-radius: var(--radius-md);
+
+        font-weight: 600;
+        white-space: nowrap;
+
+        transition: background-color var(--transition);
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-primary-hover);
+        }
+    }
+
+    @media (min-width: 768px) {
+        flex-direction: row;
+
+        & input {
+            flex: 1;
+        }
+
+        & button {
+            width: auto;
+        }
+    }
+}
+
+
+/* ==============================
+   DASHBOARD
+================================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+
+    & > div {
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: var(--spacing-xs);
+        padding: var(--spacing-md) var(--spacing-xs);
+
+        background-color: var(--color-surface);
+
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+
+        & span:first-child {
+            font-size: var(--font-xl);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        & span:last-child {
+            font-size: var(--font-xs);
+            color: var(--color-text-secondary);
+            overflow-wrap: anywhere;
+        }
+    }
+
+    & #total {
+        color: var(--color-text);
+    }
+
+    & #pending {
+        color: var(--color-warning);
+    }
+
+    & #completed {
+        color: var(--color-success);
+    }
+
+    @media (min-width: 768px) {
+        gap: var(--spacing-md);
+
+        & > div {
+            padding: var(--spacing-lg);
+
+            & span:first-child {
+                font-size: var(--font-2xl);
+            }
+
+            & span:last-child {
+                font-size: var(--font-sm);
+            }
+        }
+    }
+}
+
+
+/* ==============================
+   SEARCH
+================================= */
+
+.searching {
+    width: 100%;
+
+    & input {
+        width: 100%;
+    }
+}
+
+
+/* ==============================
+   TASK CARD
+================================= */
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    transition: border-color var(--transition);
+
+    &:hover {
+        border-color: var(--color-text-secondary);
+    }
+
+    & .task-checkbox {
+        width: 1.25rem;
+        height: 1.25rem;
+
+        flex-shrink: 0;
+
+        accent-color: var(--color-success);
+        cursor: pointer;
+    }
+
+    & .task-title {
+        flex: 1;
+        min-width: 0;
+
+        font-size: var(--font-sm);
+        overflow-wrap: anywhere;
+    }
+
+    & .task-checkbox:checked + .task-title {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
+    }
+
+    & .task-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+
+        flex-shrink: 0;
+
+        & button {
+            width: 2.75rem;
+            height: 2.75rem;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: var(--radius-md);
+
+            font-size: var(--font-base);
+
+            transition:
+                background-color var(--transition),
+                color var(--transition);
+        }
+
+        & .edit {
+            background-color: rgb(96 165 250 / 10%);
+            color: var(--color-edit);
+
+            &:hover:not(:disabled) {
+                background-color: rgb(96 165 250 / 20%);
+            }
+        }
+
+        & .delete {
+            background-color: rgb(248 113 113 / 10%);
+            color: var(--color-danger);
+
+            &:hover:not(:disabled) {
+                background-color: rgb(248 113 113 / 20%);
+            }
+        }
+    }
+
+    @media (min-width: 768px) {
+        gap: var(--spacing-md);
+        padding: var(--spacing-lg);
+
+        & .task-title {
+            font-size: var(--font-base);
+        }
+
+        & .task-actions {
+            gap: var(--spacing-sm);
+        }
+    }
+}
+
+
+/* ==============================
+   FEEDBACK
+================================= */
+
+#feedback {
+    font-size: var(--font-sm);
+    text-align: center;
+
+    &:empty {
+        margin-block-end: calc(-1 * var(--spacing-lg));
+    }
+
+    &.success,
+    &.error,
+    &.loading {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+    }
+
+    &.success {
+        background-color: rgb(74 222 128 / 10%);
+        color: var(--color-success);
+    }
+
+    &.error {
+        background-color: rgb(248 113 113 / 10%);
+        color: var(--color-danger);
+    }
+
+    &.loading {
+        background-color: var(--color-surface);
+        color: var(--color-text-secondary);
+    }
+
+    @media (min-width: 768px) {
+        &:empty {
+            margin-block-end: calc(-1 * var(--spacing-xl));
+        }
+    }
+}
+
+
+/* ==============================
+   EMPTY STATE
+================================= */
+
+.empty-state {
+    padding: var(--spacing-xl);
+
+    color: var(--color-text-secondary);
+    text-align: center;
+    font-size: var(--font-sm);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}

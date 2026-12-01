@@ -1,15 +1,29 @@
 import { readTasks, createTask, updateTask, deleteTask, searchingTask} from "./services/taskService.js"
+import { createTaskCard } from "./ui/taskView.js"
+
+const taskForm = document.getElementById("task-form")
+const taskInput = document.getElementById("task-input")
+const searchInput = document.getElementById("search-input")
+const taskList = document.getElementById("task-list")
+const totalCount = document.getElementById("total")
+const pendingCount = document.getElementById("pending")
+const completedCount = document.getElementById("completed")
+const feedback = document.getElementById("feedback")
+
 
 async function showTasks() {
     try{
         const tasks = await readTasks()
-        console.log(tasks)
+
+        if (tasks.length > 0) {
+            const card = createTaskCard(tasks[0])
+
+            taskList.replaceChildren(card)
+        }
 
     } catch (error) {
-        console.log(error.message)
+        console.log(error)
 
-    }finally {
-        console.log("operation finished")
     }
 }
 
@@ -37,16 +51,17 @@ async function editTask(id, title, status) {
     }
 }
 
-async function removeTask(id, status) {
-    try {
-        const removed = await deleteTask(id, status)
-        console.log("Task deleted", removed)
+async function removeTask(id) {
+  try {
+    const removed = await deleteTask(id)
+    console.log("Task deleted:", removed)
 
-    } catch (error) {
-        throw new Error(error.message)
-    } finally {
-        console.log("operation finished")
-    }
+  } catch (error) {
+    console.log(error.message)
+
+  } finally {
+    console.log("Operation finished")
+  }
 }
 
 
@@ -61,3 +76,6 @@ async function search(title) {
         console.log("Operation finished")
     }
 }
+
+
+showTasks()

@@ -1,0 +1,58 @@
+/* Main container */
+
+main {
+    width: 100%;
+    max-width: var(--container-width);
+
+    margin-inline: auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+
+    @media (min-width: 768px) {
+        padding: var(--spacing-2xl) var(--spacing-xl);
+        gap: var(--spacing-xl);
+    }
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    text-align: center;
+
+    & h1 {
+        font-size: var(--font-2xl);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    & p {
+        font-size: var(--font-sm);
+        color: var(--color-text-secondary);
+    }
+
+    @media (min-width: 768px) {
+        & h1 {
+            font-size: 2.5rem;
+        }
+
+        & p {
+            font-size: var(--font-base);
+        }
+    }
+}
+
+/* Task list */
+
+.tasks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}

@@ -3,9 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Task Manager</title>
+
+    <link rel="stylesheet" href="./styles/index.css">
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
 </head>
 <body>
+    <main>
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Task Manager</h1>
+            <p>Organize your tasks and track your progress.</p>
+        </header>
+
+        <!-- Add Task -->
+        <form id="task-form">
+            <div class="addTask">
+                <input 
+                    type="text"
+                    id="task-input"
+                    placeholder="Type a new task"
+                    aria-label="New task"
+                    required
+                >
+
+                <button type="submit">+ Add</button>
+            </div>
+        </form>
+
+        <!-- Dashboard -->
+        <section class="dashboard" aria-label="Task statistics">
+            <div>
+                <span id="total">0</span>
+                <span>Total</span>
+            </div>
+
+            <div>
+                <span id="pending">0</span>
+                <span>Pending</span>
+            </div>
+
+            <div>
+                <span id="completed">0</span>
+                <span>Completed</span>
+            </div>
+        </section>
+
+        <!-- Search -->
+        <div class="searching">
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+            >
+        </div>
+
+        <!-- Feedback -->
+        <div id="feedback" aria-live="polite"></div>
+
+        <!-- Task List -->
+        <ul id="task-list" class="tasks">
+            <!-- <li class="card">
+                <input
+                    type="checkbox"
+                    class="task-checkbox"
+                    aria-label="Mark task as completed"
+                >
+
+                <span class="task-title">Estudar JavaScript</span>
+
+                <div class="task-actions">
+                    <button type="button" class="edit" aria-label="Edit task">
+                        <i class="fi fi-sr-file-edit" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="delete" aria-label="Delete task">
+                        <i class="fi fi-sr-trash-restore-alt" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </li> -->
+        </ul>
+
+    </main>
+
     <script type="module" src="./main.js"></script>
 </body>
 </html>

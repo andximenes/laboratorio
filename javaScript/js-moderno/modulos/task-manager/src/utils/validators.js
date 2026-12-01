@@ -1,5 +1,3 @@
-import { type } from "node:os"
-
 export function validString(taskTitle) {
   if (typeof taskTitle !== "string") throw new Error("The field must be a string")
 
