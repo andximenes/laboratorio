@@ -1,10 +1,10 @@
 import { readTasks, createTask, updateTask, deleteTask, searchingTask} from "./services/taskService.js"
-import { createTaskCard } from "./ui/taskView.js"
+import { renderTasks } from "./ui/taskView.js"
 
 const taskForm = document.getElementById("task-form")
 const taskInput = document.getElementById("task-input")
 const searchInput = document.getElementById("search-input")
-const taskList = document.getElementById("task-list")
+const taskList = document.getElementById("task-list") //ul
 const totalCount = document.getElementById("total")
 const pendingCount = document.getElementById("pending")
 const completedCount = document.getElementById("completed")
@@ -12,18 +12,13 @@ const feedback = document.getElementById("feedback")
 
 
 async function showTasks() {
-    try{
+    try {
         const tasks = await readTasks()
 
-        if (tasks.length > 0) {
-            const card = createTaskCard(tasks[0])
-
-            taskList.replaceChildren(card)
-        }
+        renderTasks(tasks, taskList)
 
     } catch (error) {
-        console.log(error)
-
+        console.error(error)
     }
 }
 
