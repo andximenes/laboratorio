@@ -1,4 +1,4 @@
-//FOR STRINGS
+//VALIDATE STRINGS
 export function validateString(value) {
     if(typeof value !== "string") {
         throw new Error("The value is not a string")
@@ -13,8 +13,23 @@ export function validateString(value) {
     return validateValue
 }
 
+//CHECK IF IT'S A BOOLEAN VALUE
+export function validateBoolean(value) {
+  if (typeof value !== "boolean") {
+    throw new Error("The value must be true or false");
+  }
 
-//MESSAGE FINISHED
-export function operationFinished() {
+  return value;
+}
+
+//FINISHED MESSAGE
+export function operationFinishedMessage() {
     console.log("operation finished")
 }
+
+//ERROR MESSAGE
+export function errorMessage(error) {
+    console.log(error.message)
+}
+
+

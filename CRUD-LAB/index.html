@@ -4,8 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRUD LAB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
+    <main class="container">
+        <header class="header">
+            <h1 class="title">Task Manager</h1>
+            <span class="subtitle">list your tasks of the day</span>
+        </header>
+
+        <section class="dashboard" aria-label="Task summary">
+            <div class="status-card">
+                <span class="status-label">Total</span>
+                <span id="totalTasksCount" class="status-value">0</span>
+            </div>
+
+            <div class="status-card">
+                <span class="status-label">Pending</span>
+                <span id="pendingTasksCount" class="status-value">0</span>
+            </div>
+
+            <div class="stat-card stat-card--finished">
+                <span class="status-label">Finished</span>
+                <span id="finishedTasksCount" class="status-value">0</span>
+            </div>
+        </section>
+
+        <form id="taskform" class="task-form" action="">
+            <input
+                id="task-input" 
+                class="task-input" 
+                type="text" 
+                placeholder="Add a new task..."
+            >
+            <button id="addtaskBtn" class="btnAdd" type="submit">+ Add Task</button>
+        </form>
+
+        <div class="search-tasks">
+            <input
+                id="searchInput"
+                class="search-input"
+                type="text"
+                placeholder="Search tasks..."
+            >
+            <button id="searchBtn" class="btnSearch" type="button">Search</button>
+        </div>
+
+        <ul id="taskList" class="task-list">
+            <li class="task-item">
+                <input class="task-checkbox" type="checkbox">
+                <span class="task-text">Aprendendo JavaScript</span>
+
+                <button class="edit-task-btn" type="button" aria-label="Edit task">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+
+                <button class="delete-task-btn" type="button" aria-label="Delete task">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </li>
+        </ul>
+    </main>
+
     <script type="module" src="./src/main.js"></script>
 </body>
 </html>
