@@ -7,7 +7,88 @@ import {
     searchingTasks
 } from "./services/api.js";
 
-import { operationFinishedMessage, errorMessage, validateString } from "./utils/utils.js"
+import { operationFinishedMessage, errorMessage } from "./utils/utils.js"
+
+const taskList = document.getElementById("taskList")
+const taskform = document.getElementById("taskform")
+const taskInput = document.getElementById("task-input")
+const addtaskBtn = document.getElementById("addtaskBtn")
+const searchInput = document.getElementById("searchInput")
+const searchBtn = document.getElementById("searchBtn")
+
+searchInput.oninput = () => {
+    console.log(searchInput.value)
+}
+
+searchBtn.onclick = () => {
+    console.log("clicked")
+}
+
+taskform.addEventListener("submit", (event) => {
+    event.preventDefault()
+
+    //Captura o valor do input
+    const taskTitle = taskInput.value
+
+    // Chamar a função addTask passando esse valor de taskTitle
+    addTask(taskTitle)
+
+})
+
+
+//CRIA A ESTRUTURA DINAMICAMENTE DA TASK
+function showCardTask(task) {
+
+    const taskItem = document.createElement("li")
+    const checkbox = document.createElement("input")
+    const taskText = document.createElement("span")
+    const editBtn = document.createElement("button")
+    const deleteBtn = document.createElement("button")
+    const deleteIcon = document.createElement("i");
+    const editIcon = document.createElement("i")
+    
+    taskItem.classList.add("task-item")
+
+    checkbox.classList.add("task-checkbox")
+    checkbox.type = "checkbox"
+    checkbox.checked = task.completed
+
+    taskText.classList.add("task-text")
+    taskText.textContent = task.title
+    
+    editBtn.classList.add("edit-task-btn")
+    editBtn.type = "button"
+    editIcon.classList.add("fa-solid", "fa-pen-to-square")
+
+    deleteBtn.classList.add("delete-task-btn")
+    deleteBtn.type = "button"
+    deleteIcon.classList.add("fa-regular", "fa-trash-can");
+
+    //APPENDS
+    editBtn.append(editIcon)
+
+    deleteBtn.append(deleteIcon)
+
+    taskItem.append(
+        checkbox,
+        taskText,
+        editBtn,
+        deleteBtn
+    )
+
+   return taskItem
+}
+//RENDERIZA O CARD
+async function renderTasks() {
+    const tasks = await showAllTasks()
+
+    tasks.forEach((task) => {
+        const card = showCardTask(task)
+        taskList.append(card)
+    });
+}
+
+renderTasks()
 
 //CREATE
 async function addTask(titleTask) {
@@ -27,6 +108,7 @@ async function showTask(id) {
         const task = await readTaskById(id)
         console.log(task)
 
+        return task
     } catch (error) {
         errorMessage(error)
     } finally {
@@ -39,6 +121,9 @@ async function showAllTasks() {
     try {
         const tasks = await readAllTasks()
         console.log(tasks)
+
+        return tasks
+
     } catch (error) {
         errorMessage(error)
     } finally {
@@ -77,7 +162,7 @@ async function search(value) {
         const task = await searchingTasks(value)
         console.log(task)
     } catch (error) {
-        errorMessage()
+        errorMessage(error)
     } finally {
         operationFinishedMessage()
     }

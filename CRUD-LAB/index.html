@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRUD LAB</title>
+
+    <link rel="stylesheet" href="./src/styles/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
@@ -24,7 +30,7 @@
                 <span id="pendingTasksCount" class="status-value">0</span>
             </div>
 
-            <div class="stat-card stat-card--finished">
+            <div class="status-card">
                 <span class="status-label">Finished</span>
                 <span id="finishedTasksCount" class="status-value">0</span>
             </div>
@@ -51,7 +57,7 @@
         </div>
 
         <ul id="taskList" class="task-list">
-            <li class="task-item">
+            <!-- <li class="task-item">
                 <input class="task-checkbox" type="checkbox">
                 <span class="task-text">Aprendendo JavaScript</span>
 
@@ -62,7 +68,7 @@
                 <button class="delete-task-btn" type="button" aria-label="Delete task">
                     <i class="fa-regular fa-trash-can"></i>
                 </button>
-            </li>
+            </li> -->
         </ul>
     </main>
 
