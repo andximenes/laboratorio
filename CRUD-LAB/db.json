@@ -19,6 +19,11 @@
       "title": "Teste input html",
       "completed": false,
       "id": "DHwmA4sCOyA"
+    },
+    {
+      "title": "New Task",
+      "completed": false,
+      "id": "9jGhIyu9oGs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

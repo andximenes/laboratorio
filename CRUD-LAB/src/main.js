@@ -24,21 +24,26 @@ searchBtn.onclick = () => {
     console.log("clicked")
 }
 
-taskform.addEventListener("submit", (event) => {
+taskform.addEventListener("submit", async (event) => {
     event.preventDefault()
 
     //Captura o valor do input
     const taskTitle = taskInput.value
 
-    // Chamar a função addTask passando esse valor de taskTitle
-    addTask(taskTitle)
+    const success = await addTask(taskTitle)
 
+    if(success) {
+        await renderTasks()
+        taskform.reset()
+    }
+
+    taskInput.focus()
+    
 })
 
 
 //CRIA A ESTRUTURA DINAMICAMENTE DA TASK
 function showCardTask(task) {
-
     const taskItem = document.createElement("li")
     const checkbox = document.createElement("input")
     const taskText = document.createElement("span")
@@ -78,9 +83,12 @@ function showCardTask(task) {
 
    return taskItem
 }
+
 //RENDERIZA O CARD
 async function renderTasks() {
     const tasks = await showAllTasks()
+
+    taskList.replaceChildren()
 
     tasks.forEach((task) => {
         const card = showCardTask(task)
@@ -88,15 +96,21 @@ async function renderTasks() {
     });
 }
 
+//MOSTAS AS TAKS NA TELA
 renderTasks()
 
 //CREATE
 async function addTask(titleTask) {
     try {
         const task = await createTask(titleTask)
-        console.log(task)
+        console.log("Add task:", task)
+
+        return true
+
     } catch (error) {
         errorMessage(error)
+
+        return false
     } finally {
         operationFinishedMessage()
     }
@@ -120,8 +134,7 @@ async function showTask(id) {
 async function showAllTasks() {
     try {
         const tasks = await readAllTasks()
-        console.log(tasks)
-
+        console.log("All tasks function", tasks)
         return tasks
 
     } catch (error) {
