@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Laboratório READ</title>
+    <link rel="stylesheet" href="./src/style/index.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Manager Products</h1>
+        </header>
+ 
+        <section class="createProduct">
+            <div>
+                <input type="text" id="productName" placeholder="Nome do produto">
+                <input type="text" id="productPrice" placeholder="R$ 0,00">
+            </div>
+            <div>
+                <button id="addProduct">Adicionar um Produto</button>
+            </div>
+        </section>
+        
+        <section class="searchProduct">
+            <input type="text" id="searchProductByName" placeholder="Find a item by name">
+            <button id="searchBtn">Pesquisar item(s)</button>
+        </section>
+
+        <p id="resultSearch"></p>
+
+        <p id="errorMessage"></p>
+
+        <ul id="productList">
+            <!-- <li>
+                <span id="productId">1</span>
+                <span id="productName">Teclado</span>
+                <span id="productPrice"></span>
+            </li> -->
+        </ul>
+    </main>
+   
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

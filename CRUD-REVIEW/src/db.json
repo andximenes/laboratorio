@@ -1,14 +1,15 @@
 {
-    "tasks" : [
-        {
-            "id": "1",
-            "title": "CRUD review",
-            "completed": false
-       },
-       {
-            "id": "2",
-            "title": "Javascript",
-            "completed": false
-       }
-    ]
+  "tasks": [
+    {
+      "id": "2",
+      "title": "Javascript",
+      "completed": false
+    },
+    {
+      "title": "Revisando o conteúdo",
+      "completed": false,
+      "id": "PzTtJVevrKo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

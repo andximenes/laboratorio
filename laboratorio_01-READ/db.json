@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Teclado",
+      "price": 150
+    },
+    {
+      "id": "2",
+      "name": "Mouse",
+      "price": 80
+    },
+    {
+      "id": "3",
+      "name": "Monitor",
+      "price": 900
+    },
+    {
+      "name": "Carregador",
+      "price": "100",
+      "id": "D6bTTa-F6JQ"
+    },
+    {
+      "name": "PenDrive",
+      "price": null,
+      "id": "ffDUuoH_Eh8"
+    },
+    {
+      "name": "Telefone",
+      "price": 1200,
+      "id": "RVP88_hDvuY"
+    },
+    {
+      "name": "Desktop",
+      "price": 5000,
+      "id": "3ufOAQz5IXQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

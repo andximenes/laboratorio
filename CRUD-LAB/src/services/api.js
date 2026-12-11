@@ -107,6 +107,7 @@ export async function deleteTask(id) {
     return response.json()
 }
 
+//PESQUISA
 export async function searchingTasks(value) {
     const searchValue = validateString(value)
     const formattedValue = searchValue.toLowerCase()

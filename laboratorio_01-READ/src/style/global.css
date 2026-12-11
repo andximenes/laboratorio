@@ -1,0 +1,85 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: black;
+    padding-inline: 30px;
+    
+}
+
+.container {
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: 100vh;
+    gap: 10px;
+
+    & header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        color: greenyellow;
+    }
+
+    & .searchProduct {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+
+    }
+
+    & input[type="text"] {
+        padding: 8px;
+        border-radius: 5px;
+        width: 70%;
+    }
+
+    & button {
+        width: 28%;
+        cursor: pointer;
+        
+    }
+
+    & #resultSearch,
+    #productList {
+        color: white;
+        width: 100%;     
+        
+    }
+
+    & .createProduct {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        & > div:first-child {
+            width:70%;
+
+            & #productName,
+            & #productPrice {
+                width: 100%;
+            }
+        }
+
+        & > div:nth-child(2) {
+            width: 28%;
+
+            & #addProduct {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    & #errorMessage {
+        color: red;
+    }
+}

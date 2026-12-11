@@ -24,6 +24,11 @@
       "title": "New Task",
       "completed": false,
       "id": "9jGhIyu9oGs"
+    },
+    {
+      "title": "Teste",
+      "completed": false,
+      "id": "hvAQT4UPLp4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

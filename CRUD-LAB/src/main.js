@@ -16,13 +16,31 @@ const addtaskBtn = document.getElementById("addtaskBtn")
 const searchInput = document.getElementById("searchInput")
 const searchBtn = document.getElementById("searchBtn")
 
+// _________________________________________________
+// ***************** AÇÕES **********************
+// _________________________________________________
+
+
+//INPUT TEXT AND SEARCH BUTTON
 searchInput.oninput = () => {
     console.log(searchInput.value)
 }
 
-searchBtn.onclick = () => {
-    console.log("clicked")
+searchBtn.onclick = async () => {
+    const searchedValue = searchInput.value.trim()
+
+    if(searchedValue === "") {
+        return await loadTasks()
+    }
+
+    const result = await search(searchedValue)
+
+    renderTasks(result)
 }
+
+// _________________________________________________
+// ***************** FORMULÁRIO ********************
+// _________________________________________________
 
 taskform.addEventListener("submit", async (event) => {
     event.preventDefault()
@@ -30,10 +48,10 @@ taskform.addEventListener("submit", async (event) => {
     //Captura o valor do input
     const taskTitle = taskInput.value
 
-    const success = await addTask(taskTitle)
+    const success = await addTask(taskTitle) //if true or false
 
     if(success) {
-        await renderTasks()
+        await loadTasks()
         taskform.reset()
     }
 
@@ -41,63 +59,9 @@ taskform.addEventListener("submit", async (event) => {
     
 })
 
-
-//CRIA A ESTRUTURA DINAMICAMENTE DA TASK
-function showCardTask(task) {
-    const taskItem = document.createElement("li")
-    const checkbox = document.createElement("input")
-    const taskText = document.createElement("span")
-    const editBtn = document.createElement("button")
-    const deleteBtn = document.createElement("button")
-    const deleteIcon = document.createElement("i");
-    const editIcon = document.createElement("i")
-    
-    taskItem.classList.add("task-item")
-
-    checkbox.classList.add("task-checkbox")
-    checkbox.type = "checkbox"
-    checkbox.checked = task.completed
-
-    taskText.classList.add("task-text")
-    taskText.textContent = task.title
-    
-    editBtn.classList.add("edit-task-btn")
-    editBtn.type = "button"
-    editIcon.classList.add("fa-solid", "fa-pen-to-square")
-
-    deleteBtn.classList.add("delete-task-btn")
-    deleteBtn.type = "button"
-    deleteIcon.classList.add("fa-regular", "fa-trash-can");
-
-    //APPENDS
-    editBtn.append(editIcon)
-
-    deleteBtn.append(deleteIcon)
-
-    taskItem.append(
-        checkbox,
-        taskText,
-        editBtn,
-        deleteBtn
-    )
-
-   return taskItem
-}
-
-//RENDERIZA O CARD
-async function renderTasks() {
-    const tasks = await showAllTasks()
-
-    taskList.replaceChildren()
-
-    tasks.forEach((task) => {
-        const card = showCardTask(task)
-        taskList.append(card)
-    });
-}
-
-//MOSTAS AS TAKS NA TELA
-renderTasks()
+// _________________________________________________
+// ****************** CRUD *************************
+// _________________________________________________
 
 //CREATE
 async function addTask(titleTask) {
@@ -168,15 +132,99 @@ async function removeTask(id) {
     }
 }
 
-
 //SEARCH
 async function search(value) {
     try {
-        const task = await searchingTasks(value)
-        console.log(task)
+        const tasks = await searchingTasks(value)
+        console.log(value)
+        return tasks
+
     } catch (error) {
         errorMessage(error)
+
     } finally {
         operationFinishedMessage()
+
     }
 }
+
+// _________________________________________________
+// ***************** FIM CRUD **********************
+// _________________________________________________
+
+
+// _________________________________________________
+// ************ FUNÇÕES AUXILIARES *****************
+// _________________________________________________
+
+
+//CRIA A ESTRUTURA DINAMICAMENTE DA TASK
+function showCardTask(task) {
+    const taskItem = document.createElement("li")
+    const checkbox = document.createElement("input")
+    const taskText = document.createElement("span")
+    const editBtn = document.createElement("button")
+    const deleteBtn = document.createElement("button")
+    const deleteIcon = document.createElement("i");
+    const editIcon = document.createElement("i")
+    
+    taskItem.classList.add("task-item")
+
+    checkbox.classList.add("task-checkbox")
+    checkbox.type = "checkbox"
+    checkbox.checked = task.completed
+
+    taskText.classList.add("task-text")
+    taskText.textContent = task.title
+    
+    editBtn.classList.add("edit-task-btn")
+    editBtn.type = "button"
+    editIcon.classList.add("fa-solid", "fa-pen-to-square")
+
+    deleteBtn.classList.add("delete-task-btn")
+    deleteBtn.type = "button"
+    deleteIcon.classList.add("fa-regular", "fa-trash-can");
+
+    //APPENDS
+    editBtn.append(editIcon)
+
+    deleteBtn.append(deleteIcon)
+
+    taskItem.append(
+        checkbox,
+        taskText,
+        editBtn,
+        deleteBtn
+    )
+
+   return taskItem
+}
+
+//RENDERIZA O CARD
+function renderTasks(tasks) {
+    if(!Array.isArray(tasks)){
+        return
+    }
+    
+    taskList.replaceChildren() //limpa a lista antiga
+
+    tasks.forEach((task) => {
+        const card = showCardTask(task)
+        taskList.append(card)
+    });
+}
+
+
+//CARREGA TODAS AS TAREFAS
+async function loadTasks() {
+    const tasks  = await showAllTasks()
+    renderTasks(tasks)
+}
+
+
+// _________________________________________________
+// ******** MOSTRA AS TAREFAS NA TELA **************
+// _________________________________________________
+
+//MOSTAS AS TAKS NA TELA
+loadTasks()
