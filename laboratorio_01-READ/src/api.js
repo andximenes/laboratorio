@@ -27,6 +27,36 @@ export async function createProduct(productName, productPrice) {
     return response.json()
 }
 
+// UPDATE
+export async function updateProduct(productId, productName, productPrice) {
+    const id = normalizeString(productId)
+    const name = normalizeString(productName)
+    const price = noramlizeNumber(productPrice)
+
+    if (!id) {
+        throw new Error("ID do produto inválido para atualização.");
+    }
+
+    const updatedProduct = {
+        name,
+        price
+    }
+
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(updatedProduct)
+    })
+
+    if (!response.ok) {
+        throw new Error(`Erro ao atualizar produto (status ${response.status}).`);
+    }
+
+    return response.json()
+}
+
 //READ
 export async function readAllProducts() {
     const response = await fetch(API_URL)
@@ -50,7 +80,8 @@ export async function searchItem(value) {
 
     return itens
     .filter((item) => {
-        return typeof item.name === "string" && normalizeString(item.name).toLowerCase().includes(word)
+        return typeof item.name === "string" 
+        && normalizeString(item.name).toLowerCase().includes(word)
         
     })
     .map((product) => ({

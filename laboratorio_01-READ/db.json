@@ -34,6 +34,11 @@
       "name": "Desktop",
       "price": 5000,
       "id": "3ufOAQz5IXQ"
+    },
+    {
+      "name": "Tv50",
+      "price": 4000,
+      "id": "cmTVx-p0M_Y"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

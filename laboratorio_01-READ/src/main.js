@@ -1,4 +1,4 @@
-import { readAllProducts, searchItem, createProduct} from "./api.js"
+import { readAllProducts, searchItem, createProduct, updateProduct} from "./api.js"
 import { renderProducts, showError } from "./utils/utils.js"
 
 const productName = document.getElementById("productName")
@@ -14,6 +14,12 @@ const resultSearch = document.getElementById("resultSearch")
 
 const productList = document.getElementById("productList")
 
+//-------------------------------------------------------------
+//ESSA VARIÁVEL É RESPONSÁVEL POR GUARDAR O ID DO NOSSO UPDATE
+//-------------------------------------------------------------
+
+let editingProductId = null 
+
 //----------------------------------------------------------
 //****************** BTNS ACTIONS ***********************
 //----------------------------------------------------------
@@ -21,19 +27,38 @@ const productList = document.getElementById("productList")
 //INPUT PRODUCT PRICE
 productPrice.oninput = () => {
     const value = productPrice.value.replace(/\D/g, "") / 100
-    productPrice.value = value ? value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : ""
+
+    productPrice.value = value 
+    ? value.toLocaleString("pt-BR", { 
+        style: "currency", 
+        currency: "BRL" }) 
+    : ""
 }
 
 //BTN ADD PRODUCT
-addProduct.onclick = () => {
+addProduct.onclick = async () => {
     const name = productName.value
     const price = Number(productPrice.value.replace(/\D/g, "")) / 100
 
-    create(name, price)
+    let success
 
-    productName.value = ""
-    productPrice.value = ""
-    productName.focus()
+    if(editingProductId === null) {
+        success = await create(name, price)
+    } else {
+       success = await update(editingProductId, name, price)
+    }
+
+    if(success) {
+        await showProducts()
+
+        productName.value = ""
+        productPrice.value = ""
+
+        editingProductId = null
+        addProduct.textContent = "Adicionar produto"
+
+        productName.focus()
+    }
 }
 
 //BTN SEARCH
@@ -55,13 +80,32 @@ async function create(pdtName, pdtPrice) {
         const newProduct  = await createProduct(pdtName, pdtPrice)
         console.log(newProduct)
 
+        return true
+
     } catch (error) {
         console.log(error.message)
         showError(errorMessage, error.message)
         // errorMessage.textContent = error.message
+
+        return false
     }
 }
 
+//UPDATE
+async function update(pdtcId, pdtName, pdtPrice) {
+    try {
+        const product = await updateProduct(pdtcId, pdtName, pdtPrice)
+        console.log(product)
+
+        return true
+
+    } catch (error) {
+        console.log(error.message)
+        showError(errorMessage, error.message)
+
+        return false
+    }
+}
 
 //SEARCH
 async function search(value) {
@@ -79,7 +123,7 @@ async function search(value) {
         showError(errorMessage, error.message)
         // errorMessage.textContent = error.message
     }
-}
+}''
 
 //----------------------------------------------------------
 //******** CRIA O CARD E RENDERIZA NA TELA *****************
@@ -90,18 +134,54 @@ export function createCardItem(item) {
     const id = document.createElement("span")
     const name = document.createElement("span")
     const price = document.createElement("span")
+    const btnEdit = document.createElement("button")
+    const btnDelete = document.createElement("button")
 
-    id.textContent = `id: ${item.id} - `
-    name.textContent = `Name: ${item.name} - `
-    price.textContent = `Price: ${Number(item.price).toLocaleString("pt-BR", {
+    id.textContent = `${item.id}`
+
+    name.textContent = `${item.name}`
+
+    price.textContent = `${Number(item.price).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL",
     })}`
 
+    btnEdit.type = "button"
+    btnEdit.classList.add("btnEdit")
+    btnEdit.textContent = "📝"
+
+    //----------------------------------------------------------
+    //****************** BTN UPDATE ***********************
+    //----------------------------------------------------------
+    btnEdit.onclick = () => {
+        productName.value = item.name
+        
+        productPrice.value = item.price.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        })
+        
+        addProduct.textContent = "Salvar alterações"
+
+        editingProductId = item.id
+        
+    }
+
+    //----------------------------------------------------------
+    //****************** BTN DELETE ***********************
+    //----------------------------------------------------------
+
+    btnDelete.type = "button"
+    btnDelete.classList.add("btnDelete")
+    btnDelete.textContent = "❌"
+
+    container.classList.add("card")
     container.append(
         id,
         name, 
-        price
+        price,
+        btnEdit,
+        btnDelete
     )
 
     return container
