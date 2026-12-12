@@ -1,29 +1,9 @@
 {
   "products": [
     {
-      "id": "1",
-      "name": "Teclado",
-      "price": 150
-    },
-    {
-      "id": "2",
-      "name": "Mouse",
-      "price": 80
-    },
-    {
-      "id": "3",
-      "name": "Monitor",
-      "price": 900
-    },
-    {
       "name": "Carregador",
       "price": "100",
       "id": "D6bTTa-F6JQ"
-    },
-    {
-      "name": "PenDrive",
-      "price": null,
-      "id": "ffDUuoH_Eh8"
     },
     {
       "name": "Telefone",

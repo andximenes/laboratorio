@@ -27,7 +27,7 @@ export async function createProduct(productName, productPrice) {
     return response.json()
 }
 
-// UPDATE
+//UPDATE
 export async function updateProduct(productId, productName, productPrice) {
     const id = normalizeString(productId)
     const name = normalizeString(productName)
@@ -52,6 +52,25 @@ export async function updateProduct(productId, productName, productPrice) {
 
     if (!response.ok) {
         throw new Error(`Erro ao atualizar produto (status ${response.status}).`);
+    }
+
+    return response.json()
+}
+
+//DELETE
+export async function deleteProduct(productId) {
+    const id = normalizeString(productId)
+
+    if(!id) {
+        throw new Error("Invalid Id")
+    }
+
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+    })
+
+    if(!response.ok) {
+        throw new Error("Error willing to try deleted the task")
     }
 
     return response.json()

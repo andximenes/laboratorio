@@ -1,4 +1,4 @@
-import { readAllProducts, searchItem, createProduct, updateProduct} from "./api.js"
+import { readAllProducts, searchItem, createProduct, updateProduct, deleteProduct} from "./api.js"
 import { renderProducts, showError } from "./utils/utils.js"
 
 const productName = document.getElementById("productName")
@@ -91,6 +91,7 @@ async function create(pdtName, pdtPrice) {
     }
 }
 
+
 //UPDATE
 async function update(pdtcId, pdtName, pdtPrice) {
     try {
@@ -102,6 +103,21 @@ async function update(pdtcId, pdtName, pdtPrice) {
     } catch (error) {
         console.log(error.message)
         showError(errorMessage, error.message)
+
+        return false
+    }
+}
+
+//DELETE
+async function remove(pdtcId) {
+    try {
+        const id = await deleteProduct(pdtcId)
+        console.log(id)
+
+        return true
+
+    } catch (error) {
+        showError(error, error.message)
 
         return false
     }
@@ -131,31 +147,31 @@ async function search(value) {
 
 export function createCardItem(item) {
     const container = document.createElement("li")
-    const id = document.createElement("span")
-    const name = document.createElement("span")
-    const price = document.createElement("span")
-    const btnEdit = document.createElement("button")
-    const btnDelete = document.createElement("button")
+    container.classList.add("card")
 
+    const id = document.createElement("span")
     id.textContent = `${item.id}`
 
+    const name = document.createElement("span")
     name.textContent = `${item.name}`
 
+    const price = document.createElement("span")
     price.textContent = `${Number(item.price).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL",
     })}`
 
+    //----------------------------------------------------------
+    //****************** BTN EDIT/ UPDATE ***********************
+    //----------------------------------------------------------
+    const btnEdit = document.createElement("button")
     btnEdit.type = "button"
     btnEdit.classList.add("btnEdit")
     btnEdit.textContent = "📝"
 
-    //----------------------------------------------------------
-    //****************** BTN UPDATE ***********************
-    //----------------------------------------------------------
     btnEdit.onclick = () => {
         productName.value = item.name
-        
+
         productPrice.value = item.price.toLocaleString("pt-BR", {
             style: "currency",
             currency: "BRL"
@@ -170,12 +186,27 @@ export function createCardItem(item) {
     //----------------------------------------------------------
     //****************** BTN DELETE ***********************
     //----------------------------------------------------------
-
+    const btnDelete = document.createElement("button")
     btnDelete.type = "button"
     btnDelete.classList.add("btnDelete")
     btnDelete.textContent = "❌"
 
-    container.classList.add("card")
+    btnDelete.onclick = async () => {
+
+        const success = await remove(item.id)
+
+        if(success) {      
+            await showProducts()
+            productName.focus()
+            
+        } 
+        
+    }
+
+
+    //----------------------------------------------------------
+    //*********************** APPENDS **************************
+    //----------------------------------------------------------
     container.append(
         id,
         name, 

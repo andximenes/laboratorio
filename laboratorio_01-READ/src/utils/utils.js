@@ -29,12 +29,12 @@ export function noramlizeNumber(value) {
     return num
 }
 
-export function renderProducts(values, result){
-    result.replaceChildren()
+export function renderProducts(pdcts, pdctList){
+    pdctList.replaceChildren()
 
-    values.forEach((value) => {
-        const card = createCardItem(value)
-        result.append(card)
+    pdcts.forEach((product) => {
+        const card = createCardItem(product)
+        pdctList.append(card)
     })
 }
 
