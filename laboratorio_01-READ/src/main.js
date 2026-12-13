@@ -10,8 +10,6 @@ const searchBtn = document.getElementById("searchBtn")
 
 const errorMessage = document.getElementById("errorMessage")
 
-const resultSearch = document.getElementById("resultSearch")
-
 const productList = document.getElementById("productList")
 
 //-------------------------------------------------------------
@@ -19,6 +17,12 @@ const productList = document.getElementById("productList")
 //-------------------------------------------------------------
 
 let editingProductId = null 
+
+//-------------------------------------------------------------
+//ESSA VARIÁVEL É RESPONSÁVEL POR GUARDAR O FILTRO DA PESQUISA
+//-------------------------------------------------------------
+
+let isFiltered = false
 
 //----------------------------------------------------------
 //****************** BTNS ACTIONS ***********************
@@ -62,13 +66,34 @@ addProduct.onclick = async () => {
 }
 
 //BTN SEARCH
-searchBtn.onclick = () => {
-    const searchedItem = searchProductByName.value
+searchBtn.onclick = async () => {
+    if (isFiltered) {
+        const success = await showProducts()
 
-    search(searchedItem)
+        if (success) {
+            searchBtn.textContent = "Buscar"
+            isFiltered = false
+        }
 
-    searchProductByName.value = ""
+        return
+    }
+
+    const searchedItem = searchProductByName.value.trim()
+
+    if (!searchedItem) {
+        return
+    }
+
+    const success = await search(searchedItem)
+
+    if (success) {
+        searchProductByName.value = ""
+        searchBtn.textContent = "Mostrar todos os produtos"
+        isFiltered = true
+    }
 }
+
+
 
 //----------------------------------------------------------
 //*********************** CRUD *****************************
@@ -117,7 +142,7 @@ async function remove(pdtcId) {
         return true
 
     } catch (error) {
-        showError(error, error.message)
+        showError(errorMessage, error.message)
 
         return false
     }
@@ -128,19 +153,21 @@ async function search(value) {
     try {
         const itens = await searchItem(value)
 
-        if(itens.length === 0) {
-            resultSearch.textContent = "Nenhum produto encontrado"
-
+        if (itens.length === 0) {
+            productList.textContent = "Nenhum produto encontrado"
         } else {
-            renderProducts(itens, resultSearch)
+            renderProducts(itens, productList)
         }
+
+        return true
+
     } catch (error) {
         console.log(error.message)
         showError(errorMessage, error.message)
-        // errorMessage.textContent = error.message
-    }
-}''
 
+        return false
+    }
+}
 //----------------------------------------------------------
 //******** CRIA O CARD E RENDERIZA NA TELA *****************
 //----------------------------------------------------------
@@ -224,10 +251,14 @@ async function showProducts() {
 
         renderProducts(products, productList)
 
+        return true
+
     } catch (error) {
         console.log(error.message)
         showError(errorMessage, error.message)
         // errorMessage.textContent = `Não foi possível carregar os produtos. ${error.message}`
+
+        return false
     }
 }
 
