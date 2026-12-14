@@ -1,0 +1,19 @@
+{
+  "name": "lab-babel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "babel src/main.js --out-file dist/main.js",
+    "dev": "babel src/main.js --out-file dist/main.js --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@babel/cli": "^7.29.17",
+    "@babel/core": "^7.29.19",
+    "@babel/preset-env": "^7.29.17"
+  }
+}

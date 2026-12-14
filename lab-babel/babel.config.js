@@ -1,0 +1,14 @@
+module.exports = {
+    presets: [
+        [
+            "@babel/preset-env",
+            {
+                targets: {
+                    chrome: "100",
+                    firefox: "100",
+                    safari: "15"
+                }
+            }
+        ]
+    ]
+}
