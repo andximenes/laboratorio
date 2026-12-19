@@ -1,0 +1,19 @@
+{
+  "name": "desafio-final-babel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "babel src --out-dir dist",
+    "dev": "babel src --out-dir dist --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20"
+  }
+}
