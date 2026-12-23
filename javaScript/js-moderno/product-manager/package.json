@@ -1,0 +1,18 @@
+{
+  "name": "Product manager",
+  "description": "Sistema de cadastro de produtos",
+  "author": "André Ximenes",
+
+  "scripts": {
+    "api": "json-server --watch db.json --port 4000"
+  },
+
+  "dependencies": {
+    "json-server": "^1.0.0-beta.15"
+  },
+  
+  "devDependencies": {
+    "webpack": "^5.114.2",
+    "webpack-cli": "^7.3.3"
+  }
+}
