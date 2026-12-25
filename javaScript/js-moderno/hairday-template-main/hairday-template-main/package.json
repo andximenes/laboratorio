@@ -3,6 +3,7 @@
   "description": "Aplicação web para agendamento de corte de cabeo",
   "author": "André Ximenes",
   "scripts": {
+    "dev": "webpack server --mode development",
     "server": "json-server --watch server.json --port 3333",
     "build": "webpack"
   },
@@ -11,6 +12,7 @@
   },
   "devDependencies": {
     "webpack": "^5.89.0",
-    "webpack-cli": "^5.1.4"
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^6.4.1"
   }
 }
